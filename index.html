@@ -176,10 +176,28 @@
         <div class="step"><div class="step-num">4</div><div class="step-text">완료 화면 보여주고 <strong>서비스 받기</strong> 🎁</div></div>
     </div>
     
-    <a href="https://m.place.naver.com/my/checkin" class="cta">
+    <a href="javascript:void(0)" onclick="openNaverApp()" class="cta">
         <span class="naver-n">N</span> 리뷰 작성하기
     </a>
     <div class="footer">BREATION · 소중한 후기 감사합니다</div>
 </div>
+<script>
+function openNaverApp() {
+    const targetUrl = 'https://m.place.naver.com/my/checkin';
+    const userAgent = navigator.userAgent.toLowerCase();
+    
+    if (/iphone|ipad|ipod/.test(userAgent)) {
+        // iOS: 네이버앱 URL scheme
+        window.location.href = 'naversearchapp://inappbrowser?url=' + encodeURIComponent(targetUrl);
+        setTimeout(function() {
+            // 앱 없으면 앱스토어로
+            window.location.href = 'https://apps.apple.com/kr/app/naver/id393499958';
+        }, 1500);
+    } else {
+        // Android: intent scheme
+        window.location.href = 'intent://inappbrowser?url=' + encodeURIComponent(targetUrl) + '#Intent;scheme=naversearchapp;package=com.nhn.android.search;end';
+    }
+}
+</script>
 </body>
 </html>
