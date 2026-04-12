@@ -194,8 +194,15 @@ function openNaverApp() {
             window.location.href = 'https://apps.apple.com/kr/app/naver/id393499958';
         }, 1500);
     } else {
-        // Android: intent scheme
-        window.location.href = 'intent://inappbrowser?url=' + encodeURIComponent(targetUrl) + '#Intent;scheme=naversearchapp;package=com.nhn.android.search;end';
+        // Android: intent scheme + fallback
+        var intentUrl = 'intent://inappbrowser?url=' + encodeURIComponent(targetUrl)
+            + '#Intent;scheme=naversearchapp;package=com.nhn.android.search;'
+            + 'S.browser_fallback_url=' + encodeURIComponent(targetUrl) + ';end';
+        window.location.href = intentUrl;
+        setTimeout(function() {
+            // intent 실패 시 직접 웹으로 이동
+            window.location.href = targetUrl;
+        }, 1500);
     }
 }
 </script>
